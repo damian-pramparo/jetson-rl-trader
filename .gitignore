@@ -1,0 +1,6 @@
+.env
+user_data/*
+!user_data/config.json
+!user_data/strategies/
+__pycache__/
+*.log

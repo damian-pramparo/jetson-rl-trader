@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    image: kronos-bot
+    container_name: kronos-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HF_HOME: /freqtrade/user_data/hf
+    volumes:
+      - ./user_data:/freqtrade/user_data
+    ports:
+      - "127.0.0.1:8080:8080"
+    command: >
+      trade --config /freqtrade/user_data/config.json --strategy KronosStrategy
+      --logfile /freqtrade/user_data/logs/freqtrade.log

@@ -1,0 +1,4 @@
+FROM dustynv/l4t-pytorch:r36.4.0
+RUN pip install --no-cache-dir --index-url https://pypi.org/simple "numpy<2" pandas pyarrow einops==0.8.1 huggingface_hub==0.33.1 safetensors tqdm
+RUN python3 -c "import os,io,tarfile,urllib.request as u; s='67b630e67f6a18c9e9be918d9b4337c960db1e9a'; d=u.urlopen(f'https://github.com/shiyu-coder/Kronos/archive/{s}.tar.gz').read(); tarfile.open(fileobj=io.BytesIO(d)).extractall('/opt'); os.rename(f'/opt/Kronos-{s}','/opt/kronos')"
+ENV PYTHONPATH=/opt/kronos
