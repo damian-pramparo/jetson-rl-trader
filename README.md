@@ -20,8 +20,30 @@ First experiment: BTC/USDT, hourly decisions, no Kronos feature, 10 runs (5 seed
 
 All 10 runs lost in both periods, with roughly 150 to 280 buys a year. Overtrading is the main suspect.
 
-**Next:** decisions every 4 hours (the current code) plus the Kronos forecast as a feature.
-Because 2026 results have already been seen, a clean confirmation will need new data.
+## 🗺️ Roadmap
+**Done**
+- [x] Live loop: Freqtrade + Kronos zero-shot on the Jetson
+- [x] Offline RL baseline without Kronos, hourly (it lost)
+
+**Now**
+- [ ] Kronos forecast history on the Jetson GPU, one every 4 hours
+- [ ] RL with 4h decisions and the Kronos feature
+
+**Next: fair comparisons**
+- [ ] Backtest the live Kronos rule
+- [ ] Ablation: 4h RL with and without Kronos
+- [ ] Turnover penalty, chosen on 2025 only
+
+**Later: robustness**
+- [ ] Walk-forward splits and more seeds
+- [ ] Slippage and stop loss in the simulator
+- [ ] Use agreement between Kronos trajectories, not just the mean
+- [ ] Try IQL, scheduled retraining and Kronos fine-tuning
+
+**Gate before the RL agent trades real money**
+1. Median seed beats buy & hold and the Kronos rule on validation, and beats 95% of random shifts
+2. Confirmed on data after 2026-12-21 (earlier 2026 has been seen)
+3. 2 to 4 weeks of dry run
 
 ## Why offline RL here
 A tiny order barely moves the market, so from historical candles we can compute the reward of
