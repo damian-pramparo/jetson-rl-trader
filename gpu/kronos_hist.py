@@ -4,9 +4,9 @@ import pandas as pd
 import torch
 from model import Kronos, KronosPredictor, KronosTokenizer
 
-LOOKBACK, HORIZON, SAMPLES, BATCH = 400, 4, 10, 4
+LOOKBACK, HORIZON, SAMPLES, BATCH = 400, 4, 10, int(os.getenv("BATCH", "4"))
 COLS = ["open", "high", "low", "close", "volume"]
-base = "/data"
+base = os.getenv("BASE", "/data")
 assert torch.cuda.is_available(), "sin GPU"
 torch.manual_seed(42)
 tok = KronosTokenizer.from_pretrained("NeoQuasar/Kronos-Tokenizer-base").eval()

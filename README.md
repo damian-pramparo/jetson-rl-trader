@@ -26,7 +26,7 @@ All 10 runs lost in both periods, with roughly 150 to 280 buys a year. Overtradi
 - [x] Offline RL baseline without Kronos, hourly (it lost)
 
 **Now**
-- [ ] Kronos forecast history on the Jetson GPU, one every 4 hours
+- [ ] Kronos forecast history, one every 4 hours (moved from the Jetson to Colab)
 - [ ] RL with 4h decisions and the Kronos feature
 
 **Next: fair comparisons**
@@ -67,6 +67,15 @@ Optional Kronos history on the Jetson GPU (JetPack 6):
     docker run --rm --runtime nvidia -e PYTORCH_NO_CUDA_MEMORY_CACHING=1 \
       -v $PWD/user_data:/data -v $PWD/gpu:/work kronos-gpu python3 -u /work/kronos_hist.py
     # then run rl_offline.py with --kronos
+
+## ☁️ Faster: run it on Colab
+The Jetson needs about a day to build the Kronos history, so training moved to a Colab GPU.
+The Jetson keeps the live loop. Paste in a GPU runtime (no API keys needed):
+
+    !git clone -q https://github.com/damian-pramparo/jetson-rl-trader && python jetson-rl-trader/colab/run.py
+
+It downloads candles from data.binance.vision, computes Kronos every 4 hours, trains the RL agent
+with and without that feature, and leaves everything in `/content/resultados.zip`.
 
 ## Caveats
 - Kronos was probably pretrained on data overlapping the training and validation years.
